@@ -1,0 +1,15 @@
+
+
+
+I will simply add two more types of enzymes, Ec and Ed. Ec has a cognate substrate S, however it will call an alternative transition function, which will turn S to Q, and then Ec will turn Q to R.
+
+
+
+
+Rather than having the outcome depend entirely on intitial placement via placeObjects and random walk trajectories, we will also add one more requirement. If a molecule makes contact, binding will occur according to a probability distribution. Probabilities for each enzyme will be between 0 and 1. The user will pick this. This is to simulate binding affinity. The user can pick the binding affinity has a double between 0 and 1 (inclusive). Then, after an enzyme runs searchM, a random number generator will produce a number between 0 and 1 using rand()/RAND_MAX. if the number is greater than or equal to the affinity value then it will bind, else it will not bind. this should be super simple.
+
+this will one line of code before binding, and a double member variable called affinity, prompt the user at run time to set it for each enzyme. We will hardcode this to have one copy of each type of enzyme. 30 molecules of S.
+
+make this as simple as possible
+
+clang++ -std=c++17 -o gogurt maingogurt.cpp gogurt.cpp && ./gogurt
